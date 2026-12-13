@@ -1,72 +1,120 @@
-# Zyad Wael: pixel portfolio (Nuxt 4)
+# Frontend Portfolio
 
-A static, server-rendered portfolio built with Nuxt 4, Vue 3 and TypeScript. All content is pre-rendered into plain HTML, so search engines read it without running JavaScript. Fonts are self-hosted.
+My personal frontend development portfolio, built with **Nuxt 4** and designed to showcase my projects, skills, and experience.
 
-## Run it
+🌐 **Live Website:** [zyadwaelmo.vercel.app](https://zyadwaelmo.vercel.app)
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run generate   # static site in .output/public
-npm run preview    # serve the generated site
-```
+## Tech Stack
 
-Requires Node 20 or newer.
+- **Framework:** [Nuxt 4](https://nuxt.com/)
+- **Language:** TypeScript
+- **Styling:** CSS
+- **Package Manager:** [Bun](https://bun.sh/)
+- **Deployment:** [Vercel](https://vercel.com/)
 
-## Edit your content
+## Getting Started
 
-Everything you read on the page lives in one typed file: `app/data/portfolio.ts` (experience, projects, skills, certificates, links).
-Page title, description and social-card text live in `app/composables/useSeo.ts`.
-Colors, layout and animation timing live in `app/assets/css/main.css`.
+### Prerequisites
 
-## Deploy to GitHub Pages
+Make sure you have [Bun](https://bun.sh/) installed.
 
-1. Push this folder to a GitHub repository on the `main` branch.
-2. In the repository go to Settings, then Pages, and set Source to **GitHub Actions**.
-3. Push again (or run the workflow from the Actions tab). The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
+### Installation
 
-The workflow works out the URL for you:
-
-| Repository | Site URL |
-| --- | --- |
-| `<username>.github.io` | `https://<username>.github.io/` |
-| any other name | `https://<username>.github.io/<repo>/` |
-| custom domain | add a repository variable `SITE_URL` (for example `https://zyadwael.dev`) |
-
-For a custom domain also add a `public/CNAME` file containing the domain.
-
-To build locally for a specific address, set the same two variables:
+Clone the repository:
 
 ```bash
-NUXT_PUBLIC_SITE_URL=https://example.com NUXT_APP_BASE_URL=/ npm run generate
+git clone https://github.com/ZyadWaelMo/frontend-portfolio.git
+cd frontend-portfolio
 ```
 
-`siteUrl` in `nuxt.config.ts` is the fallback. Canonical links, social cards, `robots.txt`, `sitemap.xml` and structured data all use it, so keep it correct.
+Install dependencies:
 
-## SEO checklist
-
-Already done: unique title and description, canonical URL, Open Graph and Twitter cards (`public/og-image.png`), JSON-LD `Person` and `WebSite` data, semantic headings, `robots.txt`, `sitemap.xml`, favicon set, `lang="en"`, real text content in the HTML.
-
-After the first deploy:
-
-1. Open [Google Search Console](https://search.google.com/search-console), add your site, and submit `sitemap.xml`.
-2. Use "URL inspection" then "Request indexing" for the home page.
-3. Link to the site from your GitHub profile, LinkedIn and YouTube channel. Inbound links are the biggest factor in a personal site showing up for your name.
-4. Check the preview card with a social debugger after sharing the link once.
-
-Search engines may take days or weeks to list a new site.
-
-## Structure
-
-```
-app/
-  app.vue                  page shell
-  assets/css/main.css      all styles
-  components/              one component per section, plus PixelAvatar, PixelSprite, CursorTrail
-  composables/             useSeo, useScrollSpy, useSpriteBackground, useCursorTrail
-  data/                    portfolio content, sprite bitmaps, avatar grid
-server/routes/             robots.txt and sitemap.xml
-public/                    favicons, og-image.png, .nojekyll
+```bash
+bun install
 ```
 
-Canvas effects (drifting sprites, cursor pixels, the avatar) start after the page loads, only run while visible, and switch off or stand still when the visitor prefers reduced motion.
+Start the development server:
+
+```bash
+bun run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the website locally.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `bun run dev` | Start the development server |
+| `bun run build` | Build the application for production |
+| `bun run generate` | Generate a static version of the application |
+| `bun run preview` | Preview the production build |
+
+## Project Structure
+
+```text
+.
+├── app/
+│   ├── assets/        # Stylesheets and other assets
+│   ├── components/    # Reusable Vue components
+│   ├── composables/   # Reusable composition functions
+│   ├── data/          # Portfolio content and data
+│   ├── pages/         # Application pages
+│   └── utils/          # Utility functions
+├── public/             # Static assets
+├── server/             # Server routes and functionality
+├── nuxt.config.ts      # Nuxt configuration
+├── package.json        # Dependencies and scripts
+└── bun.lock            # Bun lockfile
+```
+
+## Customization
+
+You can customize the portfolio by updating the relevant files inside the `app/` directory:
+
+- **Content and projects:** Update the data files in `app/data/`.
+- **Components:** Modify or add reusable components in `app/components/`.
+- **Pages:** Edit the files in `app/pages/`.
+- **Styles:** Update the stylesheets in `app/assets/`.
+- **Utilities:** Add reusable helper functions in `app/utils/`.
+
+## Deployment
+
+This project is deployed and hosted on **Vercel**.
+
+### Automatic Deployment
+
+The repository is connected to Vercel, so deployments can be triggered automatically whenever changes are pushed to the connected GitHub repository.
+
+Typical workflow:
+
+1. Make your changes locally.
+2. Test them using `bun run dev`.
+3. Commit and push your changes to GitHub.
+4. Vercel automatically builds and deploys the updated website.
+
+### Vercel Configuration
+
+If you need to configure the project again in Vercel:
+
+- Import the GitHub repository.
+- Select **Nuxt** as the framework preset (or allow Vercel to detect it).
+- Set the install command to `bun install` if it is not detected automatically.
+- Use the appropriate build command for the project, normally `bun run build`.
+- Add any required environment variables in the Vercel project settings.
+
+**Live deployment:** [https://zyadwaelmo.vercel.app](https://zyadwaelmo.vercel.app)
+
+## SEO
+
+The project includes SEO-related configuration and routes. When updating the portfolio, remember to:
+
+- Keep page titles and meta descriptions relevant.
+- Use descriptive image alt text.
+- Maintain meaningful heading structure.
+- Keep the sitemap and robots configuration up to date.
+- Use the production domain as the canonical website URL.
+
+## License
+
+This project is my personal portfolio. Feel free to explore the code and use it as a reference.
